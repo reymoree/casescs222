@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CaseDemo — CS2 Кейсы (Демо)</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <a href="#" class="logo" data-page="home">
+          <span class="logo-icon">📦</span>
+          <span>CaseDemo</span>
+        </a>
+        <nav class="nav">
+          <a href="#" class="nav-link active" data-page="home">Кейсы</a>
+          <a href="#" class="nav-link" data-page="inventory">Инвентарь</a>
+          <a href="#" class="nav-link" data-page="upgrade">Апгрейд</a>
+        </nav>
+      </div>
+      <div class="header-right">
+        <div class="balance-box" id="balanceBox">
+          <span class="balance-label">Баланс</span>
+          <span class="balance-value" id="balanceValue">0 ₽</span>
+        </div>
+        <button class="btn btn-ghost" id="addBalanceBtn" title="Добавить демо-баланс">+ Баланс</button>
+        <div id="authArea">
+          <button class="btn btn-primary" id="loginBtn">Войти</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main content -->
+    <main class="main">
+      <!-- HOME: Cases catalog -->
+      <section id="page-home" class="page active">
+        <div class="live-feed" id="liveFeed">
+          <div class="live-feed-label">🔴 LIVE</div>
+          <div class="live-feed-track" id="liveFeedTrack"></div>
+        </div>
+
+        <div class="promo-banner">
+          <div class="promo-text">
+            <h2>Демо-сайт кейсов CS2</h2>
+            <p>Открывай кейсы, собирай инвентарь, апгрейди скины. Всё сохраняется локально после авторизации.</p>
+          </div>
+          <div class="promo-badge">DEMO · без реальных денег</div>
+        </div>
+
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">Все</button>
+          <button class="filter-btn" data-filter="serial">Серийные</button>
+          <button class="filter-btn" data-filter="brand">Фирменные</button>
+          <button class="filter-btn" data-filter="knife">Ножевые</button>
+          <button class="filter-btn" data-filter="valve">Valve CS2</button>
+          <button class="filter-btn" data-filter="bonus">Бонусные</button>
+        </div>
+
+        <div class="cases-grid" id="casesGrid"></div>
+      </section>
+
+      <!-- CASE OPEN -->
+      <section id="page-case" class="page">
+        <button class="back-btn" data-page="home">← Назад к кейсам</button>
+        <div class="case-open-layout">
+          <div class="case-info">
+            <div class="case-preview" id="casePreview"></div>
+            <h1 id="caseTitle">Кейс</h1>
+            <p class="case-price" id="casePrice">0 ₽</p>
+            <div class="open-controls">
+              <button class="btn btn-primary btn-lg" id="openCaseBtn">Открыть ×1</button>
+              <button class="btn btn-primary btn-lg" id="openCase5Btn">Открыть ×5</button>
+              <button class="btn btn-ghost" id="openFastBtn">Быстро ×1</button>
+            </div>
+            <p class="hint" id="caseHint">Войдите, чтобы сохранять выигрыши в инвентарь</p>
+          </div>
+          <div class="case-contents">
+            <h3>Содержимое кейса</h3>
+            <div class="contents-list" id="contentsList"></div>
+          </div>
+        </div>
+
+        <!-- Opening animation overlay -->
+        <div class="opening-overlay" id="openingOverlay">
+          <div class="reel-container">
+            <div class="reel-pointer"></div>
+            <div class="reel" id="reel"></div>
+          </div>
+          <div class="opening-result" id="openingResult"></div>
+        </div>
+      </section>
+
+      <!-- INVENTORY -->
+      <section id="page-inventory" class="page">
+        <div class="page-header">
+          <h1>Инвентарь</h1>
+          <div class="inv-stats">
+            <span id="invCount">0 предметов</span>
+            <span id="invValue">~ 0 ₽</span>
+          </div>
+        </div>
+        <div class="inventory-empty" id="invEmpty">
+          <p>Инвентарь пуст. Откройте кейсы, чтобы получить скины.</p>
+          <button class="btn btn-primary" data-page="home">К кейсам</button>
+        </div>
+        <div class="inventory-grid" id="inventoryGrid"></div>
+      </section>
+
+      <!-- UPGRADE -->
+      <section id="page-upgrade" class="page">
+        <div class="page-header">
+          <h1>Апгрейд</h1>
+          <p class="subtitle">Выберите скин из инвентаря и цель — шанс зависит от разницы в цене</p>
+        </div>
+
+        <div class="upgrade-layout">
+          <div class="upgrade-panel">
+            <h3>Ваш предмет</h3>
+            <div class="upgrade-slot" id="upgradeFromSlot">
+              <span class="slot-placeholder">Выберите из инвентаря</span>
+            </div>
+            <div class="upgrade-from-list" id="upgradeFromList"></div>
+          </div>
+
+          <div class="upgrade-center">
+            <div class="upgrade-wheel-wrap">
+              <canvas id="upgradeWheel" width="280" height="280"></canvas>
+              <div class="wheel-pointer"></div>
+              <div class="chance-circle wheel-center" id="chanceCircle">
+                <span id="chanceValue">0%</span>
+                <small>шанс</small>
+              </div>
+            </div>
+            <button class="btn btn-primary btn-lg" id="doUpgradeBtn" disabled>Апгрейд</button>
+            <p class="hint" id="upgradeHint">Выберите оба предмета</p>
+          </div>
+
+          <div class="upgrade-panel">
+            <h3>Цель</h3>
+            <div class="upgrade-slot" id="upgradeToSlot">
+              <span class="slot-placeholder">Выберите цель</span>
+            </div>
+            <div class="upgrade-to-list" id="upgradeToList"></div>
+          </div>
+        </div>
+
+        <div class="upgrade-result" id="upgradeResult"></div>
+      </section>
+    </main>
+
+    <!-- Auth Modal -->
+    <div class="modal" id="authModal">
+      <div class="modal-content">
+        <button class="modal-close" id="closeAuth">×</button>
+        <h2 id="authTitle">Вход</h2>
+        <p class="modal-desc">Демо-авторизация. Данные хранятся только в браузере (localStorage).</p>
+        <form id="authForm">
+          <label>
+            Логин
+            <input type="text" id="authLogin" required placeholder="nickname" autocomplete="username" />
+          </label>
+          <label>
+            Пароль
+            <input type="password" id="authPass" required placeholder="••••••" autocomplete="current-password" />
+          </label>
+          <button type="submit" class="btn btn-primary btn-block" id="authSubmit">Войти</button>
+        </form>
+        <p class="auth-switch">
+          <a href="#" id="toggleAuthMode">Нет аккаунта? Зарегистрироваться</a>
+        </p>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
